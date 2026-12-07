@@ -10,5 +10,6 @@ end
 return {
 	"nvim-treesitter/nvim-treesitter-context",
 	event = "BufReadPost",
+	keys = require("qfioofa.plugins.common.treesitter-context.keymaps"),
 	config = config,
 }

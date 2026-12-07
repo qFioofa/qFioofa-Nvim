@@ -1,10 +1,11 @@
 -- Ruby LSP refuses to boot when the project's Ruby version does not match the
--- interpreter running the server: Bundler raises RubyVersionMismatch while
--- composing the bundle. Detect that mismatch and fall back to running without
--- the project bundle. Setting BUNDLE_GEMFILE makes ruby-lsp skip its composed
--- bundle setup (see ruby-lsp's exe/ruby-lsp), so /dev/null is used as a
--- sentinel. Indexing/navigation still work; only project-gem features (Rails
--- addon, rubocop, ...) are unavailable until a matching Ruby is used.
+-- interpreter running the server (Bundler raises RubyVersionMismatch) or when
+-- the composed bundle references gems that are not installed
+-- (Bundler::GemNotFound). Both cases fall back to running without the project
+-- bundle. Setting BUNDLE_GEMFILE makes ruby-lsp skip its composed bundle setup
+-- (see ruby-lsp's exe/ruby-lsp), so /dev/null is used as a sentinel.
+-- Indexing/navigation still work; only project-gem features (Rails addon,
+-- rubocop, ...) are unavailable until the bundle can be satisfied.
 local function project_ruby_version(root)
 	if not root or root == "" then
 		return nil
@@ -41,32 +42,85 @@ local function running_ruby_version()
 	return out[1]
 end
 
-local function ruby_lsp_cmd(dispatchers, config)
-	local root = config and config.root_dir or vim.fn.getcwd()
+-- A bundle is usable only when every locked gem is installed. `bundle check`
+-- is fast and authoritative; anything that cannot be verified is treated as
+-- broken so the server still starts degraded instead of crash-looping.
+local function bundle_satisfied(cmd, gemfile, root)
+	if vim.fn.filereadable(gemfile) == 0 then
+		return true
+	end
+
+	local lock = gemfile:gsub("Gemfile$", "Gemfile.lock")
+	if vim.fn.filereadable(lock) == 0 then
+		return false
+	end
+
+	local ok, result = pcall(function()
+		return vim.system(cmd, {
+			cwd = root,
+			env = { BUNDLE_GEMFILE = gemfile },
+			text = true,
+		}):wait(5000)
+	end)
+
+	return ok and result ~= nil and result.code == 0
+end
+
+local function ruby_lsp_args(root)
 	local wanted = project_ruby_version(root)
 	local running = running_ruby_version()
-	local env = config and config.cmd_env or {}
-	local cmd = { "ruby-lsp" }
+	local gemfile = root .. "/Gemfile"
+	local composed = root .. "/.ruby-lsp/Gemfile"
+	local ruby312_check = { "ruby312", "bundle", "check" }
+	local ruby_check = { "ruby", "-S", "bundle", "check" }
+	local target = gemfile
+	if vim.fn.filereadable(composed) == 1 then
+		target = composed
+	end
 
 	-- The NixOS `ruby312` wrapper runs ruby-lsp on the exact Ruby 3.1.2 with
-	-- the project bundle, so gems get indexed. Without it, fall back to the
-	-- bundled server and skip Bundler when the versions disagree.
+	-- the project bundle, so gems get indexed. Use bundle exec only when the
+	-- composed bundle is complete; otherwise boot without it and keep the core
+	-- server working.
 	if wanted == "3.1.2" and vim.fn.executable("ruby312") == 1 then
-		local composed = root .. "/.ruby-lsp/Gemfile"
-		if vim.fn.filereadable(composed) == 1 then
-			-- Skip SetupBundler's slow bundle check; the composed bundle
-			-- exists and bundle exec starts the server in ~1s.
-			cmd = { "ruby312", "bundle", "exec", "ruby-lsp" }
-			env = vim.tbl_extend("force", env, {
-				BUNDLE_GEMFILE = composed,
-			})
-		else
-			cmd = { "ruby312", "ruby-lsp" }
+		if target == composed then
+			if bundle_satisfied(ruby312_check, composed, root) then
+				return { "ruby312", "bundle", "exec", "ruby-lsp" }, {
+					BUNDLE_GEMFILE = composed,
+				}
+			end
+			-- ruby-lsp 0.26.11 under ruby312 stalls its initial indexing at
+			-- 0% when the bundle is skipped, leaving a permanent progress
+			-- notification. The system server indexes the same project in
+			-- degraded mode, so use it until the bundle is complete.
+			return { "ruby-lsp" }, { BUNDLE_GEMFILE = "/dev/null" }
 		end
-	elseif wanted and running and wanted ~= running then
-		env = vim.tbl_extend("force", env, {
-			BUNDLE_GEMFILE = "/dev/null",
-		})
+
+		if bundle_satisfied(ruby312_check, gemfile, root) then
+			return { "ruby312", "ruby-lsp" }, nil
+		end
+
+		return { "ruby-lsp" }, { BUNDLE_GEMFILE = "/dev/null" }
+	end
+
+	if wanted and running and wanted ~= running then
+		return { "ruby-lsp" }, { BUNDLE_GEMFILE = "/dev/null" }
+	end
+
+	if not bundle_satisfied(ruby_check, target, root) then
+		return { "ruby-lsp" }, { BUNDLE_GEMFILE = "/dev/null" }
+	end
+
+	return { "ruby-lsp" }, nil
+end
+
+local function ruby_lsp_cmd(dispatchers, config)
+	local root = config and config.root_dir or vim.fn.getcwd()
+	local cmd, extra_env = ruby_lsp_args(root)
+	local env = config and config.cmd_env or {}
+
+	if extra_env then
+		env = vim.tbl_extend("force", env, extra_env)
 	end
 
 	return vim.lsp.rpc.start(cmd, dispatchers, {

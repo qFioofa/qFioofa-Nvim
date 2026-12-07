@@ -14,8 +14,8 @@
 
 ## Сводка
 
-- Кастомных активных маппингов: **215**
-- Всего записей, включая неактивные и нейтрализованные: **248**
+- Кастомных активных маппингов: **218**
+- Всего записей, включая неактивные и нейтрализованные: **251**
 - Секций: **20**
 - Межпрофильных исходников: `common`, `v011`, `v012`
 
@@ -47,21 +47,22 @@
 | `<S-h>` | n | Buffer: previous | глобально | [lua/qfioofa/options/keymaps.lua:184](lua/qfioofa/options/keymaps.lua#L184) |
 | `<leader>fn` | n | New file | глобально | [lua/qfioofa/options/keymaps.lua:190](lua/qfioofa/options/keymaps.lua#L190) |
 | `<leader>uh` | n | Clear search highlight | глобально | [lua/qfioofa/options/keymaps.lua:204](lua/qfioofa/options/keymaps.lua#L204) |
-| `<` | v | Indent left (keep selection) | глобально | [lua/qfioofa/options/keymaps.lua:207](lua/qfioofa/options/keymaps.lua#L207) |
-| `>` | v | Indent right (keep selection) | глобально | [lua/qfioofa/options/keymaps.lua:208](lua/qfioofa/options/keymaps.lua#L208) |
-| `<A-j>` | v | Move line down | глобально | [lua/qfioofa/options/keymaps.lua:210](lua/qfioofa/options/keymaps.lua#L210) |
-| `<A-k>` | v | Move line up | глобально | [lua/qfioofa/options/keymaps.lua:211](lua/qfioofa/options/keymaps.lua#L211) |
-| `p` | v | Paste without overwriting register | глобально | [lua/qfioofa/options/keymaps.lua:212](lua/qfioofa/options/keymaps.lua#L212) |
-| `J` | x | Move selection down | глобально | [lua/qfioofa/options/keymaps.lua:215](lua/qfioofa/options/keymaps.lua#L215) |
-| `K` | x | Move selection up | глобально | [lua/qfioofa/options/keymaps.lua:216](lua/qfioofa/options/keymaps.lua#L216) |
-| `<A-j>` | x | Move selection down | глобально | [lua/qfioofa/options/keymaps.lua:217](lua/qfioofa/options/keymaps.lua#L217) |
-| `<A-k>` | x | Move selection up | глобально | [lua/qfioofa/options/keymaps.lua:218](lua/qfioofa/options/keymaps.lua#L218) |
-| `<C-h>` | t | Terminal: focus left window | глобально | [lua/qfioofa/options/keymaps.lua:221](lua/qfioofa/options/keymaps.lua#L221) |
-| `<C-j>` | t | Terminal: focus down window | глобально | [lua/qfioofa/options/keymaps.lua:222](lua/qfioofa/options/keymaps.lua#L222) |
-| `<C-k>` | t | Terminal: focus up window | глобально | [lua/qfioofa/options/keymaps.lua:223](lua/qfioofa/options/keymaps.lua#L223) |
-| `<C-l>` | t | Terminal: focus right window | глобально | [lua/qfioofa/options/keymaps.lua:224](lua/qfioofa/options/keymaps.lua#L224) |
-| `<Esc>` | t | Terminal: exit to normal mode | глобально | [lua/qfioofa/options/keymaps.lua:225](lua/qfioofa/options/keymaps.lua#L225) |
-| `<Esc>` | n | Hide highlight | глобально | [lua/qfioofa/options/keymaps.lua:241](lua/qfioofa/options/keymaps.lua#L241) |
+| `<leader>uw` | n | Toggle line wrap | глобально | [lua/qfioofa/options/keymaps.lua:208](lua/qfioofa/options/keymaps.lua#L208) |
+| `<` | v | Indent left (keep selection) | глобально | [lua/qfioofa/options/keymaps.lua:216](lua/qfioofa/options/keymaps.lua#L216) |
+| `>` | v | Indent right (keep selection) | глобально | [lua/qfioofa/options/keymaps.lua:217](lua/qfioofa/options/keymaps.lua#L217) |
+| `<A-j>` | v | Move line down | глобально | [lua/qfioofa/options/keymaps.lua:219](lua/qfioofa/options/keymaps.lua#L219) |
+| `<A-k>` | v | Move line up | глобально | [lua/qfioofa/options/keymaps.lua:220](lua/qfioofa/options/keymaps.lua#L220) |
+| `p` | v | Paste without overwriting register | глобально | [lua/qfioofa/options/keymaps.lua:221](lua/qfioofa/options/keymaps.lua#L221) |
+| `J` | x | Move selection down | глобально | [lua/qfioofa/options/keymaps.lua:224](lua/qfioofa/options/keymaps.lua#L224) |
+| `K` | x | Move selection up | глобально | [lua/qfioofa/options/keymaps.lua:225](lua/qfioofa/options/keymaps.lua#L225) |
+| `<A-j>` | x | Move selection down | глобально | [lua/qfioofa/options/keymaps.lua:226](lua/qfioofa/options/keymaps.lua#L226) |
+| `<A-k>` | x | Move selection up | глобально | [lua/qfioofa/options/keymaps.lua:227](lua/qfioofa/options/keymaps.lua#L227) |
+| `<C-h>` | t | Terminal: focus left window | глобально | [lua/qfioofa/options/keymaps.lua:230](lua/qfioofa/options/keymaps.lua#L230) |
+| `<C-j>` | t | Terminal: focus down window | глобально | [lua/qfioofa/options/keymaps.lua:231](lua/qfioofa/options/keymaps.lua#L231) |
+| `<C-k>` | t | Terminal: focus up window | глобально | [lua/qfioofa/options/keymaps.lua:232](lua/qfioofa/options/keymaps.lua#L232) |
+| `<C-l>` | t | Terminal: focus right window | глобально | [lua/qfioofa/options/keymaps.lua:233](lua/qfioofa/options/keymaps.lua#L233) |
+| `<Esc>` | t | Terminal: exit to normal mode | глобально | [lua/qfioofa/options/keymaps.lua:234](lua/qfioofa/options/keymaps.lua#L234) |
+| `<Esc>` | n | Hide highlight | глобально | [lua/qfioofa/options/keymaps.lua:250](lua/qfioofa/options/keymaps.lua#L250) |
 
 ## Поиск и навигация
 
@@ -217,25 +218,26 @@
 | `R` | n | nvim-tree: Refresh tree | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:66](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L66) |
 | `H` | n | nvim-tree: Toggle hidden files | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:68](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L68) |
 | `I` | n | nvim-tree: Toggle git ignored | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:73](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L73) |
-| `f` | n | nvim-tree: Live filter | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:77](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L77) |
-| `F` | n | nvim-tree: Clear live filter | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:78](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L78) |
-| `S` | n | nvim-tree: Search | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:79](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L79) |
-| `K` | n | nvim-tree: File info | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:80](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L80) |
-| `g?` | n | nvim-tree: Show help | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:81](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L81) |
-| `q` | n | nvim-tree: Close tree | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:82](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L82) |
-| `bd` | n | nvim-tree: Delete bookmarked | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:86](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L86) |
-| `bm` | n | nvim-tree: Move bookmarked | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:87](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L87) |
-| `a` | n | nvim-tree: Create file/folder | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:127](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L127) |
-| `c` | n | nvim-tree: Copy filename | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:127](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L127) |
-| `d` | n | nvim-tree: Delete | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:127](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L127) |
-| `m` | n | nvim-tree: Toggle bookmark | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:127](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L127) |
-| `o` | n | nvim-tree: Open | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:127](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L127) |
-| `p` | n | nvim-tree: Paste | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:127](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L127) |
-| `s` | n | nvim-tree: Open: horizontal split | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:127](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L127) |
-| `t` | n | nvim-tree: Open: new tab | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:127](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L127) |
-| `v` | n | nvim-tree: Open: vertical split | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:127](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L127) |
-| `y` | n | nvim-tree: Copy | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:127](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L127) |
-| `<C-e>` | n | Toggle file tree | глобально | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:135](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L135) |
+| `G` | n | nvim-tree: Toggle git changed only | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:78](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L78) |
+| `f` | n | nvim-tree: Live filter | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:82](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L82) |
+| `F` | n | nvim-tree: Clear live filter | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:83](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L83) |
+| `S` | n | nvim-tree: Search | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:84](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L84) |
+| `K` | n | nvim-tree: File info | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:85](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L85) |
+| `g?` | n | nvim-tree: Show help | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:86](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L86) |
+| `q` | n | nvim-tree: Close tree | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:87](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L87) |
+| `bd` | n | nvim-tree: Delete bookmarked | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:91](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L91) |
+| `bm` | n | nvim-tree: Move bookmarked | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:92](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L92) |
+| `a` | n | nvim-tree: Create file/folder | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:132](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L132) |
+| `c` | n | nvim-tree: Copy filename | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:132](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L132) |
+| `d` | n | nvim-tree: Delete | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:132](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L132) |
+| `m` | n | nvim-tree: Toggle bookmark | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:132](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L132) |
+| `o` | n | nvim-tree: Open | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:132](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L132) |
+| `p` | n | nvim-tree: Paste | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:132](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L132) |
+| `s` | n | nvim-tree: Open: horizontal split | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:132](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L132) |
+| `t` | n | nvim-tree: Open: new tab | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:132](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L132) |
+| `v` | n | nvim-tree: Open: vertical split | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:132](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L132) |
+| `y` | n | nvim-tree: Copy | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:132](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L132) |
+| `<C-e>` | n | Toggle file tree | глобально | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:140](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L140) |
 
 ## Буферы (neo-tree)
 
@@ -271,6 +273,7 @@
 | `<leader>nh` | n | Noice History | глобально | [lua/qfioofa/plugins/common/noice/keymaps.lua:19](lua/qfioofa/plugins/common/noice/keymaps.lua#L19) |
 | `<leader>na` | n | Noice All | глобально | [lua/qfioofa/plugins/common/noice/keymaps.lua:26](lua/qfioofa/plugins/common/noice/keymaps.lua#L26) |
 | `<leader>un` | n | Dismiss All Notifications | глобально | [lua/qfioofa/plugins/common/notify/keymaps.lua:3](lua/qfioofa/plugins/common/notify/keymaps.lua#L3) |
+| `<leader>.` | n | Toggle top context | глобально | [lua/qfioofa/plugins/common/treesitter-context/keymaps.lua:4](lua/qfioofa/plugins/common/treesitter-context/keymaps.lua#L4) |
 
 ## Сессии и auto-save
 
@@ -320,8 +323,8 @@
 | Клавиши | Режим | Описание | Область | Источник |
 | --- | --- | --- | --- | --- |
 | `<Space>` | n, x, s, o | Намеренно отключено | глобально | [lua/qfioofa/options/keymaps.lua:53](lua/qfioofa/options/keymaps.lua#L53) |
-| `<C-w>d` | n | Намеренно отключено | глобально | [lua/qfioofa/options/keymaps.lua:234](lua/qfioofa/options/keymaps.lua#L234) |
-| `<C-w><C-d>` | n | Намеренно отключено | глобально | [lua/qfioofa/options/keymaps.lua:235](lua/qfioofa/options/keymaps.lua#L235) |
+| `<C-w>d` | n | Намеренно отключено | глобально | [lua/qfioofa/options/keymaps.lua:243](lua/qfioofa/options/keymaps.lua#L243) |
+| `<C-w><C-d>` | n | Намеренно отключено | глобально | [lua/qfioofa/options/keymaps.lua:244](lua/qfioofa/options/keymaps.lua#L244) |
 
 ## Неактивные / мёртвые маппинги
 

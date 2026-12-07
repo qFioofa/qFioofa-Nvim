@@ -74,6 +74,11 @@ local function bindings()
 			path = "tree.toggle_gitignore_filter",
 			desc = "Toggle git ignored",
 		},
+		{
+			key = "G",
+			path = "filter.git.clean.toggle",
+			desc = "Toggle git changed only",
+		},
 		{ key = "f", path = "live_filter.start", desc = "Live filter" },
 		{ key = "F", path = "live_filter.clear", desc = "Clear live filter" },
 		{ key = "S", path = "tree.search_node", desc = "Search" },

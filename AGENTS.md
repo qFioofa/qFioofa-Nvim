@@ -25,7 +25,7 @@ The default is `pack` on Neovim 0.12+ and `lazy` otherwise.
 | --- | ---: | --- |
 | `lua/qfioofa/options` | 5 | global options, keymaps, commands, autocmds |
 | `lua/qfioofa/pluginManager` | 5 | profile selection and backends |
-| `lua/qfioofa/plugins/common` | 103 / 41 plugin dirs | plugins shared by both profiles |
+| `lua/qfioofa/plugins/common` | 104 / 41 plugin dirs | plugins shared by both profiles |
 | `lua/qfioofa/plugins/v011` | 2 | lazy profile only (<0.12) |
 | `lua/qfioofa/plugins/v012` | 13 | pack profile only (>=0.12) |
 | `lua/qfioofa/languages` | 4 | FileType language modules |
@@ -87,7 +87,7 @@ Fixed top-level layout:
 | `noice` | `folke/noice.nvim` | 4 |
 | `notify` | `rcarriga/nvim-notify` | 1 |
 | `nui` | `MunifTanjim/nui.nvim` | 0 |
-| `nvim-tree` | `kyazdani42/nvim-tree.lua` | 37 |
+| `nvim-tree` | `kyazdani42/nvim-tree.lua` | 38 |
 | `nvim-ts-autotag` | `windwp/nvim-ts-autotag` | 0 |
 | `physical-keyboard` | `qFioofa/physical-keyboard.nvim` | 1 |
 | `render-markdown` | `meanderingprogrammer/render-markdown.nvim` | 1 |
@@ -97,7 +97,7 @@ Fixed top-level layout:
 | `telescope` | `nvim-telescope/telescope.nvim` | 25 |
 | `toggleterm` | `akinsho/toggleterm.nvim` | 3 |
 | `treesitter` | `nvim-treesitter/nvim-treesitter` | 0 |
-| `treesitter-context` | `nvim-treesitter/nvim-treesitter-context` | 0 |
+| `treesitter-context` | `nvim-treesitter/nvim-treesitter-context` | 1 |
 | `undotree` | `mbbill/undotree` | 1 |
 | `which-key` | `folke/which-key.nvim` | 0 |
 
@@ -122,8 +122,8 @@ Fixed top-level layout:
 ### Current stats
 
 <!-- BEGIN GENERATED: STATS -->
-- Active custom mappings: **215**
-- All captured entries (including inactive/neutral): **248**
+- Active custom mappings: **218**
+- All captured entries (including inactive/neutral): **251**
 - Plugin modules: `common` = 41, `v011` = 2, `v012` = 4
 - Language modules: `java`, `plantuml`, `ruby`
 <!-- END GENERATED: STATS -->
@@ -304,7 +304,7 @@ User commands owned by this config:
 - README mentions Neovim 0.11.5; the flake pins 0.11.7 for the lazy profile and 0.12.x for the pack profile. Treat the flake as the source of truth.
 - `nvim-pack-lock.json` and `lazy-lock.json` are gitignored because they are written at runtime; never hand-edit or commit them.
 - On NixOS, Mason servers need the FHS wrapper in `flake.nix`; Java needs JDK 21+ (`JAVA_HOME` or `JDTLS_JAVA_HOME`).
-- Ruby LSP falls back to `BUNDLE_GEMFILE=/dev/null` when the project Ruby version does not match the running interpreter.
+- Ruby LSP falls back to `BUNDLE_GEMFILE=/dev/null` when the project Ruby version does not match the running interpreter or the locked gems are not installed; core indexing/navigation keeps working, project-gem features do not.
 - `vim.tbl_flatten` is shimmed in `options/options.lua` for plugins that still call the removed API.
 - Avante v0.5.0 requires Neovim 0.12+ and lives in `plugins/v012`; the lazy profile (0.11 and lazy on 0.12) does not load it.
 - Avante plan mode is a prompt + tool-filter layer, not a separate read-only agent with its own model.

@@ -21,16 +21,16 @@ LuaJIT 2.1.1741730670
 - [Features](#features)
 - [AI agent (Avante + MCPHub)](#ai-agent-avante--mcphub)
 - [Prerequisites](#prerequisites)
-  - [Outside dependencies](#outside-dependencies)
+    - [Outside dependencies](#outside-dependencies)
 - [Installation](#installation)
-  - [Linux](#linux)
-  - [Windows](#windows)
+    - [Linux](#linux)
+    - [Windows](#windows)
 - [Fast Installation](#fast-installation)
-  - [Linux](#linux-1)
-  - [Windows](#windows-1)
+    - [Linux](#linux-1)
+    - [Windows](#windows-1)
 - [Full Wipe](#full-wipe)
-  - [Linux](#linux-2)
-  - [Windows](#windows-2)
+    - [Linux](#linux-2)
+    - [Windows](#windows-2)
 - [Config Showcase](#config-showcase)
 - [Useful Commands](#useful-commands)
 
@@ -88,10 +88,26 @@ Before installing, ensure you have the following software installed:
 
 ### Outside dependencies
 
-Image viewer protocol
+#### Image viewer (snacks.image)
+
+Images are drawn with the Kitty graphics protocol, so the terminal must be
+Kitty, WezTerm or Ghostty. Inside tmux, snacks enables pane passthrough itself;
+add this to `~/.tmux.conf` to make it permanent for every pane:
+
+```tmux
+set -g allow-passthrough on
+```
+
+ImageMagick is required for every format, PNG included: snacks measures each
+image with `identify` before placing it. Without it files show
+"Image Conversion Failed" and `:checkhealth snacks` reports the missing tool.
+The flake's FHS wrapper already ships ImageMagick.
 
 ```bash
+# Debian / Ubuntu
 sudo apt install imagemagick
+# NixOS / nix profile
+nix profile install nixpkgs#imagemagick
 ```
 
 PlantUML language server (optional — only needed for `.puml`/`.uml`/`plantuml`
@@ -243,33 +259,33 @@ imports = [ qFioofa-nvim.homeManagerModules.default ];
 
 - **Install Nerd Fonts (Linux):** Follow instructions from the [source](https://github.com/ryanoasis/nerd-fonts?tab=readme-ov-file#option-7-install-script). Example using the install script:
 
-  ```bash
-  ./install.sh JetBrainsMono
-  ```
+    ```bash
+    ./install.sh JetBrainsMono
+    ```
 
-  Alternative for Linux: Use package manager if available, e.g., `sudo apt install fonts-font-awesome` or specific nerd font packages if in repos like AUR or Extra.
+    Alternative for Linux: Use package manager if available, e.g., `sudo apt install fonts-font-awesome` or specific nerd font packages if in repos like AUR or Extra.
 
 - **Install Nerd Fonts (Windows - PowerShell):** Use the PowerShell installer (requires PowerShell 7+ or Windows PowerShell 5.1).
 
-  ```powershell
-  Install-PSResource -Name NerdFonts
-  Import-Module -Name NerdFonts
-  Install-NerdFont -Name 'FiraCode'
-  ```
+    ```powershell
+    Install-PSResource -Name NerdFonts
+    Import-Module -Name NerdFonts
+    Install-NerdFont -Name 'FiraCode'
+    ```
 
-  Alternative for Windows: Use Chocolatey or Scoop as mentioned in the Nerd Fonts docs.
+    Alternative for Windows: Use Chocolatey or Scoop as mentioned in the Nerd Fonts docs.
 
 - **Check Plugin Sizes (Linux):** Estimate the disk space used by installed plugins managed by lazy.nvim:
 
-  ```bash
-  du -ch ~/.local/share/nvim/lazy/* | tail -1
-  ```
+    ```bash
+    du -ch ~/.local/share/nvim/lazy/* | tail -1
+    ```
 
 - **Check Plugin Sizes (Windows - PowerShell):** Estimate the disk space used by installed plugins managed by lazy.nvim:
-  ```powershell
-  (Get-ChildItem "$env:LOCALAPPDATA\nvim-data\lazy" -Recurse -File | Measure-Object -Property Length -Sum).Sum / 1MB
-  ```
-  _(This command calculates the total size in MB. Adjust path if necessary.)_
+    ```powershell
+    (Get-ChildItem "$env:LOCALAPPDATA\nvim-data\lazy" -Recurse -File | Measure-Object -Property Length -Sum).Sum / 1MB
+    ```
+    _(This command calculates the total size in MB. Adjust path if necessary.)_
 
 # Switch caps
 

@@ -5,9 +5,11 @@ local function setup(capabilities, attach_hook)
 	vim.o.exrc = true
 
 	local function set_lsp_hl()
-		vim.api.nvim_set_hl(0, "LspReferenceText", { link = "Visual" })
-		vim.api.nvim_set_hl(0, "LspReferenceRead", { link = "Visual" })
-		vim.api.nvim_set_hl(0, "LspReferenceWrite", { link = "Visual" })
+		-- Linking these to Visual paints a full block over the symbol and makes
+		-- the text hard to read; keep a subtle underline instead.
+		vim.api.nvim_set_hl(0, "LspReferenceText", { underline = true })
+		vim.api.nvim_set_hl(0, "LspReferenceRead", { underline = true })
+		vim.api.nvim_set_hl(0, "LspReferenceWrite", { underline = true })
 		vim.api.nvim_set_hl(0, "LspInlayHint", { link = "Comment" })
 	end
 	set_lsp_hl()

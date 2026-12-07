@@ -15,6 +15,8 @@ return {
 	filters = {
 		dotfiles = false,
 		git_ignored = true,
+		-- Toggle with `G` in the tree to show only files with git changes.
+		git_clean = false,
 	},
 	diagnostics = {
 		enable = false,

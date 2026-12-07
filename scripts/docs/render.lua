@@ -330,7 +330,7 @@ local function render_agents(data, root)
 		"- README mentions Neovim 0.11.5; the flake pins 0.11.7 for the lazy profile and 0.12.x for the pack profile. Treat the flake as the source of truth.",
 		"- `nvim-pack-lock.json` and `lazy-lock.json` are gitignored because they are written at runtime; never hand-edit or commit them.",
 		"- On NixOS, Mason servers need the FHS wrapper in `flake.nix`; Java needs JDK 21+ (`JAVA_HOME` or `JDTLS_JAVA_HOME`).",
-		"- Ruby LSP falls back to `BUNDLE_GEMFILE=/dev/null` when the project Ruby version does not match the running interpreter.",
+		"- Ruby LSP falls back to `BUNDLE_GEMFILE=/dev/null` when the project Ruby version does not match the running interpreter or the locked gems are not installed; core indexing/navigation keeps working, project-gem features do not.",
 		"- `vim.tbl_flatten` is shimmed in `options/options.lua` for plugins that still call the removed API.",
 		"- Avante v0.5.0 requires Neovim 0.12+ and lives in `plugins/v012`; the lazy profile (0.11 and lazy on 0.12) does not load it.",
 		"- Avante plan mode is a prompt + tool-filter layer, not a separate read-only agent with its own model.",

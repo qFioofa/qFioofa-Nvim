@@ -203,6 +203,15 @@ end, d("New file"))
 -- Clear search highlight without leaving a "no match" message behind.
 keymap("n", "<leader>uh", "<cmd>noh<CR>", d("Clear search highlight"))
 
+-- Toggle soft wrapping for the current window. Off keeps the buffer fully
+-- editable and scrolls long lines horizontally instead of wrapping them.
+keymap("n", "<leader>uw", function()
+	local wrap = not vim.wo.wrap
+	vim.wo.wrap = wrap
+	vim.wo.linebreak = wrap
+	vim.notify("Wrap " .. (wrap and "on" or "off"), vim.log.levels.INFO)
+end, d("Toggle line wrap"))
+
 -- Visual --
 keymap("v", "<", "<gv", d("Indent left (keep selection)"))
 keymap("v", ">", ">gv", d("Indent right (keep selection)"))

@@ -79,6 +79,7 @@ M.plugin_sections = {
 	["tabout"] = "internal",
 	["telescope"] = "find",
 	["toggleterm"] = "terminal",
+	["treesitter-context"] = "ui",
 	["undotree"] = "misc",
 }
 
