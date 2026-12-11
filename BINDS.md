@@ -14,9 +14,9 @@
 
 ## Сводка
 
-- Кастомных активных маппингов: **218**
-- Всего записей, включая неактивные и нейтрализованные: **251**
-- Секций: **20**
+- Кастомных активных маппингов: **233**
+- Всего записей, включая неактивные и нейтрализованные: **266**
+- Секций: **21**
 - Межпрофильных исходников: `common`, `v011`, `v012`
 
 ## Редактор, файлы, буферы, окна
@@ -125,6 +125,26 @@
 | `<leader>tw` | n | Toggle word diff | глобально | [lua/qfioofa/plugins/common/gitsigns/keymaps.lua:98](lua/qfioofa/plugins/common/gitsigns/keymaps.lua#L98) |
 | `<leader>lg` | n | LazyGit | глобально | [lua/qfioofa/plugins/common/lazygit/keymaps.lua:2](lua/qfioofa/plugins/common/lazygit/keymaps.lua#L2) |
 
+## Jira и Confluence (conflira)
+
+| Клавиши | Режим | Описание | Область | Источник |
+| --- | --- | --- | --- | --- |
+| `<leader>JJ` | n | Jira: поиск задач | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:6](lua/qfioofa/plugins/common/conflira/keymaps.lua#L6) |
+| `<leader>Jb` | n | Jira: доска моей работы | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:11](lua/qfioofa/plugins/common/conflira/keymaps.lua#L11) |
+| `<leader>Jv` | n | Jira: открыть задачу | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:16](lua/qfioofa/plugins/common/conflira/keymaps.lua#L16) |
+| `<leader>Jt` | n | Jira: сменить статус | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:21](lua/qfioofa/plugins/common/conflira/keymaps.lua#L21) |
+| `<leader>Jr` | n | Jira: обновить кеш | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:26](lua/qfioofa/plugins/common/conflira/keymaps.lua#L26) |
+| `<leader>Jq` | n | Jira: очередь офлайн-правок | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:31](lua/qfioofa/plugins/common/conflira/keymaps.lua#L31) |
+| `<leader>Js` | n | Jira: статус соединения | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:36](lua/qfioofa/plugins/common/conflira/keymaps.lua#L36) |
+| `<leader>Cc` | n | Confluence: поиск страниц | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:42](lua/qfioofa/plugins/common/conflira/keymaps.lua#L42) |
+| `<leader>Cs` | n | Confluence: пространства | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:47](lua/qfioofa/plugins/common/conflira/keymaps.lua#L47) |
+| `<leader>Cp` | n | Confluence: страницы пространства | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:52](lua/qfioofa/plugins/common/conflira/keymaps.lua#L52) |
+| `<leader>Cr` | n | Confluence: недавние страницы | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:57](lua/qfioofa/plugins/common/conflira/keymaps.lua#L57) |
+| `<leader>Cq` | n | Confluence: поиск по CQL | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:62](lua/qfioofa/plugins/common/conflira/keymaps.lua#L62) |
+| `<leader>Cn` | n | Confluence: новая страница | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:67](lua/qfioofa/plugins/common/conflira/keymaps.lua#L67) |
+| `<leader>CR` | n | Confluence: обновить кеш | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:72](lua/qfioofa/plugins/common/conflira/keymaps.lua#L72) |
+| `<leader>CS` | n | Confluence: статус соединения | глобально | [lua/qfioofa/plugins/common/conflira/keymaps.lua:77](lua/qfioofa/plugins/common/conflira/keymaps.lua#L77) |
+
 ## LSP и код
 
 | Клавиши | Режим | Описание | Область | Источник |
@@ -218,7 +238,7 @@
 | `R` | n | nvim-tree: Refresh tree | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:66](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L66) |
 | `H` | n | nvim-tree: Toggle hidden files | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:68](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L68) |
 | `I` | n | nvim-tree: Toggle git ignored | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:73](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L73) |
-| `G` | n | nvim-tree: Toggle git changed only | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:78](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L78) |
+| `gi` | n | nvim-tree: Toggle git changed only | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:78](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L78) |
 | `f` | n | nvim-tree: Live filter | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:82](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L82) |
 | `F` | n | nvim-tree: Clear live filter | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:83](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L83) |
 | `S` | n | nvim-tree: Search | nvim-tree | [lua/qfioofa/plugins/common/nvim-tree/keymaps.lua:84](lua/qfioofa/plugins/common/nvim-tree/keymaps.lua#L84) |
@@ -373,20 +393,22 @@
 | `<leader>g` | Git / Diff / Goto | [lua/qfioofa/plugins/common/which-key/options.lua:10](lua/qfioofa/plugins/common/which-key/options.lua#L10) |
 | `<leader>h` | Git hunks | [lua/qfioofa/plugins/common/which-key/options.lua:11](lua/qfioofa/plugins/common/which-key/options.lua#L11) |
 | `<leader>c` | Code | [lua/qfioofa/plugins/common/which-key/options.lua:12](lua/qfioofa/plugins/common/which-key/options.lua#L12) |
-| `<leader>d` | Diagnostics / Debug / Delete | [lua/qfioofa/plugins/common/which-key/options.lua:13](lua/qfioofa/plugins/common/which-key/options.lua#L13) |
-| `<leader>t` | Toggle / Terminal | [lua/qfioofa/plugins/common/which-key/options.lua:14](lua/qfioofa/plugins/common/which-key/options.lua#L14) |
-| `<leader>k` | Keyboard | [lua/qfioofa/plugins/common/which-key/options.lua:15](lua/qfioofa/plugins/common/which-key/options.lua#L15) |
-| `<leader>j` | Java | [lua/qfioofa/plugins/common/which-key/options.lua:16](lua/qfioofa/plugins/common/which-key/options.lua#L16) |
-| `<leader>n` | Noice | [lua/qfioofa/plugins/common/which-key/options.lua:17](lua/qfioofa/plugins/common/which-key/options.lua#L17) |
-| `<leader>r` | Rename / Ruby | [lua/qfioofa/plugins/common/which-key/options.lua:18](lua/qfioofa/plugins/common/which-key/options.lua#L18) |
-| `<leader>w` | Workspace / Write | [lua/qfioofa/plugins/common/which-key/options.lua:19](lua/qfioofa/plugins/common/which-key/options.lua#L19) |
-| `<leader>u` | UI / Notify | [lua/qfioofa/plugins/common/which-key/options.lua:20](lua/qfioofa/plugins/common/which-key/options.lua#L20) |
-| `<leader>l` | LazyGit | [lua/qfioofa/plugins/common/which-key/options.lua:21](lua/qfioofa/plugins/common/which-key/options.lua#L21) |
-| `<leader>s` | LSP (Saga) / Session | [lua/qfioofa/plugins/common/which-key/options.lua:22](lua/qfioofa/plugins/common/which-key/options.lua#L22) |
-| `<leader>a` | Auto-save | [lua/qfioofa/plugins/common/which-key/options.lua:23](lua/qfioofa/plugins/common/which-key/options.lua#L23) |
-| `<leader>i` | AI / Avante | [lua/qfioofa/plugins/common/which-key/options.lua:24](lua/qfioofa/plugins/common/which-key/options.lua#L24) |
-| `<leader>p` | Python | [lua/qfioofa/plugins/common/which-key/options.lua:25](lua/qfioofa/plugins/common/which-key/options.lua#L25) |
-| `<leader>y` | Yank | [lua/qfioofa/plugins/common/which-key/options.lua:26](lua/qfioofa/plugins/common/which-key/options.lua#L26) |
+| `<leader>C` | Confluence | [lua/qfioofa/plugins/common/which-key/options.lua:13](lua/qfioofa/plugins/common/which-key/options.lua#L13) |
+| `<leader>d` | Diagnostics / Debug / Delete | [lua/qfioofa/plugins/common/which-key/options.lua:14](lua/qfioofa/plugins/common/which-key/options.lua#L14) |
+| `<leader>t` | Toggle / Terminal | [lua/qfioofa/plugins/common/which-key/options.lua:15](lua/qfioofa/plugins/common/which-key/options.lua#L15) |
+| `<leader>k` | Keyboard | [lua/qfioofa/plugins/common/which-key/options.lua:16](lua/qfioofa/plugins/common/which-key/options.lua#L16) |
+| `<leader>j` | Java | [lua/qfioofa/plugins/common/which-key/options.lua:17](lua/qfioofa/plugins/common/which-key/options.lua#L17) |
+| `<leader>J` | Jira | [lua/qfioofa/plugins/common/which-key/options.lua:18](lua/qfioofa/plugins/common/which-key/options.lua#L18) |
+| `<leader>n` | Noice | [lua/qfioofa/plugins/common/which-key/options.lua:19](lua/qfioofa/plugins/common/which-key/options.lua#L19) |
+| `<leader>r` | Rename / Ruby | [lua/qfioofa/plugins/common/which-key/options.lua:20](lua/qfioofa/plugins/common/which-key/options.lua#L20) |
+| `<leader>w` | Workspace / Write | [lua/qfioofa/plugins/common/which-key/options.lua:21](lua/qfioofa/plugins/common/which-key/options.lua#L21) |
+| `<leader>u` | UI / Notify | [lua/qfioofa/plugins/common/which-key/options.lua:22](lua/qfioofa/plugins/common/which-key/options.lua#L22) |
+| `<leader>l` | LazyGit | [lua/qfioofa/plugins/common/which-key/options.lua:23](lua/qfioofa/plugins/common/which-key/options.lua#L23) |
+| `<leader>s` | LSP (Saga) / Session | [lua/qfioofa/plugins/common/which-key/options.lua:24](lua/qfioofa/plugins/common/which-key/options.lua#L24) |
+| `<leader>a` | Auto-save | [lua/qfioofa/plugins/common/which-key/options.lua:25](lua/qfioofa/plugins/common/which-key/options.lua#L25) |
+| `<leader>i` | AI / Avante | [lua/qfioofa/plugins/common/which-key/options.lua:26](lua/qfioofa/plugins/common/which-key/options.lua#L26) |
+| `<leader>p` | Python | [lua/qfioofa/plugins/common/which-key/options.lua:27](lua/qfioofa/plugins/common/which-key/options.lua#L27) |
+| `<leader>y` | Yank | [lua/qfioofa/plugins/common/which-key/options.lua:28](lua/qfioofa/plugins/common/which-key/options.lua#L28) |
 
 ## Пересечения клавиш
 

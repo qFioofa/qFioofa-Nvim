@@ -7,6 +7,15 @@ local function modname_candidates(repo)
 end
 
 local function url(repo)
+	-- Absolute paths, ~-relative checkouts and explicit URLs are used verbatim,
+	-- so a local fork (`dir`) needs no special casing downstream.
+	if
+		repo:match("^%a[%w+.-]*://")
+		or repo:sub(1, 1) == "/"
+		or repo:sub(1, 2) == "~/"
+	then
+		return repo
+	end
 	return "https://github.com/" .. repo
 end
 
@@ -32,7 +41,7 @@ local function collect(spec, out, builds, seen)
 	if type(spec) == "string" then
 		spec = { spec }
 	end
-	local repo = spec[1]
+	local repo = spec.dir or spec[1]
 	if type(repo) ~= "string" then
 		return
 	end
@@ -272,7 +281,10 @@ local function main()
 			local ok, err = pcall(run_setup, item.spec)
 			if not ok then
 				vim.notify(
-					"[pack] setup failed: " .. item.spec[1] .. "\n" .. err,
+					"[pack] setup failed: "
+						.. (item.spec.dir or item.spec[1])
+						.. "\n"
+						.. err,
 					vim.log.levels.ERROR
 				)
 			end
@@ -284,6 +296,21 @@ local function demo()
 	assert(modname_candidates("folke/flash.nvim")[1] == "flash")
 	assert(modname_candidates("rcarriga/nvim-notify")[2] == "notify")
 	assert(url("folke/flash.nvim") == "https://github.com/folke/flash.nvim")
+	assert(url("/home/me/fork.nvim") == "/home/me/fork.nvim")
+	assert(url("~/fork.nvim") == "~/fork.nvim")
+	assert(url("https://gitlab.com/a/b") == "https://gitlab.com/a/b")
+
+	local fork = {}
+	collect(
+		{ "owner/fork.nvim", dir = "/home/me/fork.nvim", name = "fork.nvim" },
+		fork,
+		{},
+		{}
+	)
+	assert(
+		fork[1].entry.src == "/home/me/fork.nvim",
+		"dir wins over the upstream slug"
+	)
 
 	local single = as_specs({ "a/b", opts = {} })
 	assert(#single == 1 and single[1][1] == "a/b")

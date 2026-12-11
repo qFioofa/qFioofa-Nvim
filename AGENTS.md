@@ -25,7 +25,7 @@ The default is `pack` on Neovim 0.12+ and `lazy` otherwise.
 | --- | ---: | --- |
 | `lua/qfioofa/options` | 5 | global options, keymaps, commands, autocmds |
 | `lua/qfioofa/pluginManager` | 5 | profile selection and backends |
-| `lua/qfioofa/plugins/common` | 104 / 41 plugin dirs | plugins shared by both profiles |
+| `lua/qfioofa/plugins/common` | 107 / 42 plugin dirs | plugins shared by both profiles |
 | `lua/qfioofa/plugins/v011` | 2 | lazy profile only (<0.12) |
 | `lua/qfioofa/plugins/v012` | 13 | pack profile only (>=0.12) |
 | `lua/qfioofa/languages` | 4 | FileType language modules |
@@ -67,6 +67,7 @@ Fixed top-level layout:
 | `cmp` | `hrsh7th/nvim-cmp` | 10 |
 | `colorizer` | `norcalli/nvim-colorizer.lua` | 0 |
 | `colorscheme` | `qfioofa/yugen-ash.nvim`<br>`oskarnurm/koda.nvim`<br>`ellisonleao/gruvbox.nvim`<br>`bettervim/yugen`<br>`rose-pine/neovim`<br>`Mofiqul/vscode.nvim` | 0 |
+| `conflira` | `FoamScience/conflira.nvim` | 15 |
 | `conform` | `stevearc/conform.nvim` | 1 |
 | `dap` | `mfussenegger/nvim-dap` | 7 |
 | `diffview` | `sindrets/diffview.nvim` | 5 |
@@ -122,9 +123,9 @@ Fixed top-level layout:
 ### Current stats
 
 <!-- BEGIN GENERATED: STATS -->
-- Active custom mappings: **218**
-- All captured entries (including inactive/neutral): **251**
-- Plugin modules: `common` = 41, `v011` = 2, `v012` = 4
+- Active custom mappings: **233**
+- All captured entries (including inactive/neutral): **266**
+- Plugin modules: `common` = 42, `v011` = 2, `v012` = 4
 - Language modules: `java`, `plantuml`, `ruby`
 <!-- END GENERATED: STATS -->
 
@@ -311,6 +312,10 @@ User commands owned by this config:
 - MCPHub permissions are per tool call and match shell commands by pattern; complex shell wrappers can bypass the intended rule.
 - `mcp/servers.json` is the Neovim-side MCP list; it must be kept in sync with the opencode MCP config.
 - First install builds Avante from source and bundles `mcp-hub`, so it needs `node`, `npm`, `cargo`, `make` and network access.
+- conflira loads a local fork from `~/conflira.nvim` (branch `dc`) when it exists, otherwise the upstream GitHub repo. The fork adds Data Center support: Bearer PAT, Jira `/rest/api/2`, Confluence `/rest/api`. Credentials never live in this repo: export `JIRA_BASE_URL`/`JIRA_PAT`/`CONFLUENCE_BASE_URL`/`CONFLUENCE_PAT`/`JIRA_DEPLOYMENT=dc`, or point `ATLASSIAN_ENV_FILE` at a `KEY=VALUE` file.
+- On Jira Data Center, issue descriptions arrive as wiki markup, not ADF. conflira renders them as plain text and refuses rich-text writes (create/edit/comment) with an explicit error until ADF→wiki conversion exists; `<leader>JJ`/`<leader>Jv`/`<leader>Jt` work, `<leader>Jb` readiness rules read the raw markup.
+- The Confluence page view renders storage format: page/attachment links, dates, emoticons, status badges, Jira macro keys (with summaries when the token can read the issue), tabbed and collapsible sections, a heading-based `toc`, and no empty info boxes from exporter macros. Nested context is fetched on open: a breadcrumb from `ancestors`, `children`/`include` macros, mention names resolved from `ri:userkey`, and a trailing «Дочерние страницы» section. Every extra fetch is one request per unique page/user/issue key, so a big page opens slower than the bare REST call.
+- The pack backend clones `dir` forks instead of the upstream URL, so after editing `~/conflira.nvim` run `:PackDel conflira.nvim` and restart; the lazy profile uses the checkout in place.
 
 ## 11. Documentation sync contract
 

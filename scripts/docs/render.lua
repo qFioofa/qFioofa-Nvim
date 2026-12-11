@@ -337,6 +337,10 @@ local function render_agents(data, root)
 		"- MCPHub permissions are per tool call and match shell commands by pattern; complex shell wrappers can bypass the intended rule.",
 		"- `mcp/servers.json` is the Neovim-side MCP list; it must be kept in sync with the opencode MCP config.",
 		"- First install builds Avante from source and bundles `mcp-hub`, so it needs `node`, `npm`, `cargo`, `make` and network access.",
+		"- conflira loads a local fork from `~/conflira.nvim` (branch `dc`) when it exists, otherwise the upstream GitHub repo. The fork adds Data Center support: Bearer PAT, Jira `/rest/api/2`, Confluence `/rest/api`. Credentials never live in this repo: export `JIRA_BASE_URL`/`JIRA_PAT`/`CONFLUENCE_BASE_URL`/`CONFLUENCE_PAT`/`JIRA_DEPLOYMENT=dc`, or point `ATLASSIAN_ENV_FILE` at a `KEY=VALUE` file.",
+		"- On Jira Data Center, issue descriptions arrive as wiki markup, not ADF. conflira renders them as plain text and refuses rich-text writes (create/edit/comment) with an explicit error until ADF→wiki conversion exists; `<leader>JJ`/`<leader>Jv`/`<leader>Jt` work, `<leader>Jb` readiness rules read the raw markup.",
+		'- The Confluence page view renders storage format: page/attachment links, dates, emoticons, status badges, Jira macro keys (with summaries when the token can read the issue), tabbed and collapsible sections, a heading-based `toc`, and no empty info boxes from exporter macros. Nested context is fetched on open: a breadcrumb from `ancestors`, `children`/`include` macros, mention names resolved from `ri:userkey`, and a trailing «Дочерние страницы» section. Every extra fetch is one request per unique page/user/issue key, so a big page opens slower than the bare REST call.',
+		"- The pack backend clones `dir` forks instead of the upstream URL, so after editing `~/conflira.nvim` run `:PackDel conflira.nvim` and restart; the lazy profile uses the checkout in place.",
 	}
 	if #data.unknown_groups > 0 then
 		known_issues[#known_issues + 1] = "- Missing which-key group definitions for: "
