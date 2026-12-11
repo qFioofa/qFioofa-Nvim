@@ -75,7 +75,7 @@ local function bindings()
 			desc = "Toggle git ignored",
 		},
 		{
-			key = "G",
+			key = "gi",
 			path = "filter.git.clean.toggle",
 			desc = "Toggle git changed only",
 		},
